@@ -1,2 +1,1070 @@
-# ronniemendes.github.io
-README.md
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkedIn Optimizer — Ronnie Mendes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#0f0f13;--surface:#18181f;--card:#1e1e27;--card2:#252530;
+ --border:#2a2a36;--text:#e4e4e7;--muted:#71717a;--dim:#52525b;
+ --blue:#0a66c2;--sky:#38bdf8;--green:#22c55e;--red:#ef4444;
+ --amber:#f59e0b;--purple:#a78bfa;--pink:#f472b6;
+ --grad1:linear-gradient(135deg,#0a66c2,#38bdf8);
+ --grad2:linear-gradient(135deg,#22c55e,#4ade80);
+ --grad3:linear-gradient(135deg,#f59e0b,#fbbf24);
+ --radius:12px;--radius-sm:8px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+::selection{background:#0a66c240;color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+
+/* LAYOUT */
+.app{display:flex;min-height:100vh}
+.sidebar{width:260px;background:var(--surface);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;z-index:50;display:flex;flex-direction:column;overflow-y:auto}
+.main{margin-left:260px;flex:1;min-height:100vh}
+
+/* SIDEBAR */
+.logo{padding:28px 24px 20px;border-bottom:1px solid var(--border)}
+.logo h1{font-size:14px;font-weight:700;color:#fff;letter-spacing:-.3px}
+.logo h1 span{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo p{font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
+.nav{padding:16px 12px;flex:1}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;margin-bottom:2px;font-size:13px;font-weight:500;color:var(--muted);position:relative}
+.nav-item:hover{background:#ffffff08;color:var(--text)}
+.nav-item.active{background:#0a66c218;color:var(--sky)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--sky);border-radius:2px}
+.nav-item .ni{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:#ffffff06}
+.nav-item.active .ni{background:#0a66c230}
+.nav-sep{height:1px;background:var(--border);margin:12px 14px}
+.nav-badge{margin-left:auto;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--red);color:#fff}
+
+/* HEADER */
+.header{padding:32px 40px 0;max-width:900px}
+.header .breadcrumb{font-size:11px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.header h2{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.5px;line-height:1.2}
+.header p{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.6;max-width:640px}
+
+/* SECTIONS */
+.content{padding:28px 40px 60px;max-width:900px}
+.section{display:none;animation:fadeIn .3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px;transition:border-color .2s}
+.card:hover{border-color:#3a3a48}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.card-head .ch-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.card-head h3{font-size:15px;font-weight:700;color:#fff}
+.card-head p{font-size:12px;color:var(--muted);margin-top:1px}
+.label-sm{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px;display:block}
+
+/* METRICS ROW */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.met{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center}
+.met .v{font-size:30px;font-weight:900;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.met .l{font-size:11px;color:var(--muted);margin-top:4px;font-weight:600}
+
+/* STAT PILLS */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pill{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid var(--border);background:var(--card2);color:var(--text)}
+.pill.good{border-color:#22c55e40;background:#22c55e10;color:var(--green)}
+.pill.bad{border-color:#ef444440;background:#ef444410;color:var(--red)}
+.pill.warn{border-color:#f59e0b40;background:#f59e0b10;color:var(--amber)}
+
+/* BEFORE/AFTER */
+.ba{border-radius:var(--radius);overflow:hidden;margin:16px 0;border:1px solid var(--border)}
+.ba-label{padding:10px 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.ba-label.before{background:#ef444415;color:var(--red);border-bottom:1px solid #ef444425}
+.ba-label.after{background:#22c55e12;color:var(--green);border-bottom:1px solid #22c55e25}
+.ba-body{padding:16px 20px;font-size:14px;line-height:1.8;color:var(--text);background:var(--card)}
+.ba-body.dim{color:var(--muted);font-style:italic}
+
+/* COPY */
+.copyable{position:relative}
+.copy-btn{position:absolute;top:12px;right:12px;background:#ffffff15;backdrop-filter:blur(4px);border:1px solid #ffffff20;color:#fff;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;z-index:2}
+.copy-btn:hover{background:var(--blue);border-color:var(--blue)}
+.copy-btn.ok{background:var(--green);border-color:var(--green)}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.opt{background:var(--card2);border:2px solid var(--border);border-radius:var(--radius);padding:16px 20px;cursor:pointer;transition:all .2s;position:relative}
+.opt:hover{border-color:var(--blue);background:#0a66c208}
+.opt.sel{border-color:var(--sky);background:#0a66c212;box-shadow:0 0 20px #0a66c215}
+.opt .otag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.opt:nth-child(1) .otag{color:var(--sky)}
+.opt:nth-child(2) .otag{color:var(--green)}
+.opt:nth-child(3) .otag{color:var(--amber)}
+.opt p{font-size:14px;color:var(--text);font-weight:500;line-height:1.5;padding-right:40px}
+.opt .dot{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;border:2px solid var(--border);transition:all .2s}
+.opt.sel .dot{background:var(--sky);border-color:var(--sky);box-shadow:0 0 10px #38bdf840}
+
+/* EXPERIENCE */
+.exp{border-left:3px solid var(--blue);padding:20px 24px;background:var(--card2);border-radius:0 var(--radius) var(--radius) 0;margin:12px 0;position:relative}
+.exp .co{font-size:16px;font-weight:800;color:#fff}
+.exp .ro{font-size:13px;font-weight:600;color:var(--sky);margin-top:2px}
+.exp .pe{font-size:11px;color:var(--dim);margin:6px 0 14px;font-weight:500}
+.exp ul{padding-left:16px;list-style:none}
+.exp li{font-size:13px;color:var(--text);line-height:1.7;margin:5px 0;position:relative;padding-left:14px}
+.exp li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.exp .tip{background:#f59e0b12;border:1px solid #f59e0b30;padding:10px 14px;border-radius:var(--radius-sm);font-size:12px;color:var(--amber);margin-top:14px;line-height:1.6}
+
+/* SKILLS GRID */
+.tier{margin:16px 0}
+.tier-head{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;color:#fff;margin-bottom:10px}
+.t1{background:var(--blue)}
+.t2{background:#7c3aed}
+.t3{background:var(--green)}
+.t4{background:#ea580c}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.skill{padding:9px 12px;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:12px;font-weight:500;display:flex;align-items:center;gap:8px;transition:all .15s}
+.skill:hover{border-color:var(--blue);background:#0a66c210}
+.skill .sn{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin:12px 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.tbl th{background:var(--card2);color:var(--muted);padding:10px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--border)}
+.tbl td{padding:10px 16px;font-size:13px;border-bottom:1px solid #ffffff06;color:var(--text)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#ffffff04}
+
+/* RECS */
+.rec{display:flex;gap:14px;padding:14px;background:var(--card2);border-radius:var(--radius-sm);margin:8px 0;border:1px solid var(--border)}
+.rec .av{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;flex-shrink:0}
+.rec .rn{font-weight:700;font-size:13px;color:#fff}
+.rec .rd{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* TEMPLATE */
+.tmpl{background:var(--card2);border:1px dashed var(--border);border-radius:var(--radius);padding:20px;font-size:13px;line-height:1.9;color:var(--text);position:relative;margin:12px 0}
+
+/* BANNER PREVIEW */
+.bnr{background:linear-gradient(135deg,#071a2e 0%,#0a3d6b 40%,#0a66c2 100%);border-radius:var(--radius);padding:48px 32px;text-align:center;margin:16px 0;border:1px solid #0a66c240}
+.bnr .sub{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#38bdf8;margin-bottom:8px}
+.bnr h3{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px}
+.bnr p{font-size:13px;color:#94a3b8;font-weight:500}
+
+/* HASHTAGS */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tag{padding:5px 12px;border-radius:16px;font-size:11px;font-weight:600;background:#0a66c215;color:var(--sky);border:1px solid #0a66c230;transition:all .15s}
+.tag:hover{background:#0a66c230}
+
+/* PILLARS */
+.pillar{display:flex;gap:14px;padding:14px 16px;background:var(--card2);border-radius:var(--radius-sm);margin:8px 0;border-left:3px solid var(--blue)}
+.pillar:nth-child(2){border-left-color:var(--purple)}
+.pillar:nth-child(3){border-left-color:var(--green)}
+.pillar:nth-child(4){border-left-color:var(--amber)}
+.pillar .pn{font-size:22px;font-weight:900;color:var(--blue);width:28px;flex-shrink:0}
+.pillar:nth-child(2) .pn{color:var(--purple)}
+.pillar:nth-child(3) .pn{color:var(--green)}
+.pillar:nth-child(4) .pn{color:var(--amber)}
+.pillar .pt{font-weight:700;font-size:14px;color:#fff}
+.pillar .pd{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* PROGRESS */
+.pbar{background:var(--card2);height:10px;border-radius:5px;overflow:hidden;margin:16px 0 8px}
+.pfill{height:100%;background:var(--grad1);border-radius:5px;transition:width .5s ease;position:relative}
+.ptext{font-size:13px;color:var(--muted);text-align:center;font-weight:600}
+
+/* WEEK */
+.week{margin-bottom:16px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.whead{padding:14px 20px;font-weight:700;font-size:14px;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .15s}
+.w1 .whead{background:linear-gradient(90deg,#0a2540,#0a4570)}
+.w2 .whead{background:linear-gradient(90deg,#1a1040,#3b2070)}
+.w3 .whead{background:linear-gradient(90deg,#0a2518,#0a4028)}
+.w4 .whead{background:linear-gradient(90deg,#2a1a08,#4a3010)}
+.wcount{font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;background:#ffffff20}
+.wbody{background:var(--card)}
+.task{display:flex;align-items:flex-start;gap:12px;padding:12px 20px;border-bottom:1px solid #ffffff06;transition:all .15s}
+.task:last-child{border-bottom:none}
+.task:hover{background:#ffffff04}
+.task input[type=checkbox]{-webkit-appearance:none;appearance:none;width:20px;height:20px;border:2px solid var(--border);border-radius:6px;cursor:pointer;flex-shrink:0;margin-top:1px;transition:all .2s;position:relative;background:transparent}
+.task input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+.task input[type=checkbox]:checked::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:12px;font-weight:700}
+.task .tday{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;background:var(--card2);color:var(--muted);flex-shrink:0;min-width:48px;text-align:center}
+.task .tdesc{font-size:13px;line-height:1.5}
+.task.done .tdesc{text-decoration:line-through;color:var(--dim)}
+
+/* METAS */
+.metas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.meta{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center}
+.meta .mv{font-size:28px;font-weight:900;color:#fff}
+.meta .ml{font-size:11px;color:var(--muted);margin-top:4px;font-weight:600}
+.meta .mt{font-size:11px;color:var(--dim);margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+
+/* FEATURED TABLE */
+.feat{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 18px;margin:8px 0;display:flex;gap:14px;align-items:flex-start}
+.feat .fi{font-size:20px;flex-shrink:0}
+.feat .ft{font-weight:700;font-size:13px;color:#fff}
+.feat .fd{font-size:12px;color:var(--muted);margin-top:2px}
+.feat .ff{font-size:11px;color:var(--sky);font-weight:600;margin-top:4px}
+
+/* DOWNLOAD BUTTONS */
+.dl-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid;text-decoration:none;font-family:inherit;margin:4px}
+.dl-btn.primary{background:#0a66c220;border-color:#0a66c250;color:var(--sky)}
+.dl-btn.primary:hover{background:#0a66c240;border-color:var(--sky)}
+.dl-btn.secondary{background:#22c55e15;border-color:#22c55e40;color:var(--green)}
+.dl-btn.secondary:hover{background:#22c55e30;border-color:var(--green)}
+.dl-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.dl-card{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dl-card .dl-info{flex:1}
+.dl-card .dl-title{font-weight:700;font-size:13px;color:#fff}
+.dl-card .dl-desc{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* MOBILE */
+.mobile-toggle{display:none;position:fixed;top:12px;left:12px;z-index:60;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;color:#fff;font-size:18px}
+@media(max-width:800px){
+ .sidebar{transform:translateX(-100%);transition:transform .3s ease}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .mobile-toggle{display:block}
+ .header,.content{padding-left:20px;padding-right:20px}
+ .metrics{grid-template-columns:repeat(2,1fr)}
+ .metas{grid-template-columns:repeat(2,1fr)}
+ .sgrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</div>
+
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">
+  <h1><span>LinkedIn</span> Optimizer</h1>
+  <p>Ronnie Mendes · H&S Framework</p>
+ </div>
+ <nav class="nav" id="nav">
+  <div class="nav-item active" data-s="diag"><div class="ni">📊</div>Diagnóstico</div>
+  <div class="nav-item" data-s="head"><div class="ni">✏️</div>Headline<div class="nav-badge">3 opções</div></div>
+  <div class="nav-item" data-s="sobre"><div class="ni">📝</div>Sobre</div>
+  <div class="nav-item" data-s="exp"><div class="ni">💼</div>Experiência</div>
+  <div class="nav-sep"></div>
+  <div class="nav-item" data-s="dest"><div class="ni">⭐</div>Destaque</div>
+  <div class="nav-item" data-s="skills"><div class="ni">🎯</div>50 Skills</div>
+  <div class="nav-item" data-s="keys"><div class="ni">🔍</div>Keywords</div>
+  <div class="nav-item" data-s="recs"><div class="ni">🤝</div>Recomendações</div>
+  <div class="nav-sep"></div>
+  <div class="nav-item" data-s="banner"><div class="ni">🖼️</div>Banner</div>
+  <div class="nav-item" data-s="cont"><div class="ni">📅</div>Conteúdo</div>
+  <div class="nav-item" data-s="plano"><div class="ni">🚀</div>Plano 30 Dias</div>
+  <div class="nav-sep"></div>
+  <div class="nav-item" data-s="resumo"><div class="ni">📦</div>Resumo Final</div>
+ </nav>
+</aside>
+
+<div class="main">
+
+<!-- ===== DIAGNÓSTICO ===== -->
+<div class="section active" id="diag">
+ <div class="header">
+  <div class="breadcrumb">Análise de Perfil</div>
+  <h2>Diagnóstico Completo</h2>
+  <p>Avaliação do perfil com base no framework de recrutamento executivo Heidrick &amp; Struggles. 87% dos recrutadores usam LinkedIn para encontrar candidatos.</p>
+ </div>
+ <div class="content">
+  <div class="metrics">
+   <div class="met"><div class="v">23+</div><div class="l">Anos Experiência</div></div>
+   <div class="met"><div class="v">1.469</div><div class="l">Seguidores</div></div>
+   <div class="met"><div class="v">500+</div><div class="l">Conexões</div></div>
+   <div class="met"><div class="v">5</div><div class="l">Posições</div></div>
+  </div>
+
+  <div class="card">
+   <div class="card-head">
+    <div class="ch-icon" style="background:#22c55e20">✅</div>
+    <div><h3>Pontos Fortes</h3></div>
+   </div>
+   <div class="pills">
+    <div class="pill good">23+ anos de experiência</div>
+    <div class="pill good">Instituto Butantan (12 anos)</div>
+    <div class="pill good">Ciclo completo de planta</div>
+    <div class="pill good">Equipes de até 120 pessoas</div>
+    <div class="pill good">Normas regulatórias (RDC, ISO, NR)</div>
+    <div class="pill good">Gestão CAPEX/OPEX</div>
+    <div class="pill good">ITF Chemical (farmoquímica)</div>
+    <div class="pill good">QI/QO/QP expertise</div>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-head">
+    <div class="ch-icon" style="background:#ef444420">🔴</div>
+    <div><h3>Pontos Críticos de Melhoria</h3></div>
+   </div>
+   <div class="pills">
+    <div class="pill bad">Headline genérico</div>
+    <div class="pill bad">"Sobre" sem narrativa</div>
+    <div class="pill bad">Zero métricas</div>
+    <div class="pill bad">Apenas 2 skills</div>
+    <div class="pill bad">0 recomendações</div>
+    <div class="pill bad">Sem conteúdo próprio</div>
+    <div class="pill bad">Seção Destaque vazia</div>
+    <div class="pill warn">Inglês "intermediário"</div>
+    <div class="pill warn">Só 2 certificações</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== HEADLINE ===== -->
+<div class="section" id="head">
+ <div class="header">
+  <div class="breadcrumb">Otimização de Perfil</div>
+  <h2>Headline</h2>
+  <p>Fórmula H&S: <strong>[Cargo] | [Especialidade] | [Proposta de Valor]</strong>. Aparece em buscas, convites e comentários. Comunique valor em 3 segundos.</p>
+ </div>
+ <div class="content">
+  <div class="ba">
+   <div class="ba-label before">✕ Headline Atual</div>
+   <div class="ba-body dim">Gestão de Manutenção Industrial | Especialista em Indústria Farmacêutica | Contratos e Construções de Plantas | Normas, PCM, TPM | Certificação e Qualificação de Equipamentos, Processos e Utilidades | CAPEX e OPEX</div>
+  </div>
+
+  <span class="label-sm" style="color:var(--sky);margin-top:20px">Escolha uma opção ↓</span>
+
+  <div class="opts" id="opts">
+   <div class="opt" onclick="selOpt(this)">
+    <div class="otag">Opção A — Foco Gestão</div>
+    <p>Coordenador de Manutenção Industrial | Indústria Farmacêutica & Farmoquímica | +23 Anos Garantindo Confiabilidade de Plantas — do CAPEX ao Start-Up</p>
+    <div class="dot"></div>
+   </div>
+   <div class="opt" onclick="selOpt(this)">
+    <div class="otag">Opção B — Foco Resultado</div>
+    <p>Engenheiro de Manutenção | Plantas Farmacêuticas & Biotech | Gestão de CAPEX/OPEX, TPM e Qualificação | Equipes de até 120 Profissionais</p>
+    <div class="dot"></div>
+   </div>
+   <div class="opt" onclick="selOpt(this)">
+    <div class="otag">Opção C — Foco Executivo</div>
+    <p>Gestão de Manutenção Industrial | Pharma, Farmoquímica & Biotech | Construção e Qualificação de Plantas | CAPEX | TPM | RDC-301 | BPF</p>
+    <div class="dot"></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== SOBRE ===== -->
+<div class="section" id="sobre">
+ <div class="header">
+  <div class="breadcrumb">Otimização de Perfil</div>
+  <h2>Seção "Sobre"</h2>
+  <p>3 parágrafos: (1) Quem ajudo, (2) Como ajudo, (3) Resultados + convite. Não é currículo — é pitch.</p>
+ </div>
+ <div class="content">
+  <div class="ba">
+   <div class="ba-label before">✕ Atual — Lista de tarefas</div>
+   <div class="ba-body dim">12 bullet points descrevendo tarefas. Sem narrativa, sem personalidade, sem métricas. Parece descrição de vaga, não um profissional.</div>
+  </div>
+
+  <div class="ba copyable" style="margin-top:16px">
+   <div class="ba-label after">✓ Texto Proposto — Pronto para colar</div>
+   <button class="copy-btn" onclick="cpy(this,'stxt')">Copiar</button>
+   <div class="ba-body" id="stxt">Trabalho com manutenção industrial há mais de 23 anos, sempre em indústria farmacêutica, farmoquímica e biotecnologia. Comecei no Instituto Butantan em 1998, fiquei 12 anos cuidando da engenharia e manutenção de toda a produção de imunobiológicos. Saí de lá com uma visão muito clara: planta regulada exige gente que entende de equipamento mas também entende de procedimento. Hoje estou na ITF Chemical, em Camaçari, coordenando a manutenção de um site farmoquímico completo.
+
+Ao longo desses anos passei por todas as fases de uma planta: construção civil, montagem eletromecânica, comissionamento, qualificação (QI, QO, QP) e operação em regime de BPF. Implementei TPM em ambiente onde parar a produção não é opção. Estruturei PCM e PMOC do zero. Gerenciei CAPEX de projetos grandes e OPEX do dia a dia. Já coordenei equipe de 120 pessoas em obra de biotech com 10 disciplinas de engenharia rodando ao mesmo tempo. Conheço a realidade de RDC-301, ISO 14644, NR-13 e tudo mais que vem junto.
+
+Se você precisa de alguém que sabe o caminho entre o projeto no papel e o equipamento validado e funcionando, pode me chamar. Entendo de parafuso, mas também entendo de auditoria.</div>
+  </div>
+  <div class="dl-row">
+   <button class="dl-btn primary" onclick="dlTxt('Sobre_Ronnie_Mendes.txt','stxt')">⬇ Baixar texto do Sobre (.txt)</button>
+  </div>
+ </div>
+</div>
+
+<!-- ===== EXPERIÊNCIA ===== -->
+<div class="section" id="exp">
+ <div class="header">
+  <div class="breadcrumb">Otimização de Perfil</div>
+  <h2>Experiência com Storytelling</h2>
+  <p>Formato CAR: Contexto → Ação → Resultado. Cada card tem botão de copiar.</p>
+ </div>
+ <div class="content">
+  <div class="exp copyable"><button class="copy-btn" onclick="cpyNarr(this,'e1')">Copiar</button>
+   <div class="co">ITF CHEMICAL LTDA</div><div class="ro">Coordenador de Manutenção</div><div class="pe">nov 2021 – Atual · 4a 6m · Camaçari, BA</div>
+   <div class="ba-body" id="e1" style="background:transparent;padding:14px 0 0">Assumi a manutenção completa de um site farmoquímico que cobre elétrica, mecânica, civil e eletrônica. Nos primeiros meses, estruturei o PCM que não existia e comecei a implementar TPM num ambiente onde a produção não pode parar por conveniência. A parada anual da planta, que antes era tocada sem cronograma formal, agora tem planejamento estruturado com janelas otimizadas de manutenção.
+
+Cuido do CAPEX e OPEX de toda a planta industrial. Na prática, isso significa defender orçamento, negociar com fornecedor e garantir que o dinheiro vai para onde realmente precisa. Lidero os projetos de instalação de equipamentos na área de sólidos, acompanho qualificações QI/QO/QP dos sistemas novos e garanto que a gente passe nas inspeções de NR-13 sem surpresa.</div>
+   <div class="tip">💡 Adicione métricas reais! Ex: "Reduzi paradas não-programadas em X%", "Gerenciei CAPEX de R$ X milhões/ano"</div>
+  </div>
+
+  <div class="exp copyable"><button class="copy-btn" onclick="cpyNarr(this,'e2')">Copiar</button>
+   <div class="co">RM Engenharia e Consultoria</div><div class="ro">Gestor de Contratos de Manutenção/Obra</div><div class="pe">jul 2015 – nov 2021 · 6a 5m · BH/MG e João Pessoa/PB</div>
+   <div class="ba-body" id="e2" style="background:transparent;padding:14px 0 0">Foram 6 anos rodando o Brasil em projetos de engenharia farmacêutica. Coordenei a instalação completa de HVAC para a Cimed Mais pelo contrato Siarcon, incluindo CAG, automação e sistemas de água. Na MSD em Campinas, implantei sistema de água purificada coordenando 7 disciplinas de engenharia ao mesmo tempo.
+
+O projeto mais complexo foi a planta de biotecnologia da Hemobras em Pernambuco, que acompanhei da construção à qualificação. Também criei procedimentos operacionais para certificação de salas limpas, fluxos laminares e cabines de pesagem. Passei pela Fundação Bahiafarma cuidando de HVAC e PMOC, e pelo IPEFARM na UFPB, onde dei consultoria para implantar planta de incineração e sólidos.</div>
+  </div>
+
+  <div class="exp copyable"><button class="copy-btn" onclick="cpyNarr(this,'e3')">Copiar</button>
+   <div class="co">Tep Tecnologia Em Engenharia</div><div class="ro">Gerente de Contrato</div><div class="pe">nov 2011 – jun 2015 · 3a 8m · São José dos Campos, SP</div>
+   <div class="ba-body" id="e3" style="background:transparent;padding:14px 0 0">Coordenei uma equipe de 120 pessoas (10 engenheiros e 110 colaboradores) em 10 disciplinas de engenharia. O projeto era a construção e qualificação de uma planta de biotecnologia farmacêutica do zero. Cuidei do planejamento físico e financeiro da obra inteira e elaborei todos os protocolos de qualificação e testes, incluindo Data Book completo.
+
+Foi a experiência que mais me ensinou sobre coordenação multidisciplinar. Quando você tem elétrica, mecânica, civil, instrumentação e automação rodando ao mesmo tempo, o desafio não é técnico. É fazer gente diferente conversar e entregar junto.</div>
+  </div>
+
+  <div class="exp copyable"><button class="copy-btn" onclick="cpyNarr(this,'e4')">Copiar</button>
+   <div class="co">Instituto Butantan</div><div class="ro">Gerente de Engenharia</div><div class="pe">jul 1998 – out 2010 · 12a 4m · São Paulo, SP</div>
+   <div class="ba-body" id="e4" style="background:transparent;padding:14px 0 0">12 anos no maior produtor de imunobiológicos da América Latina. Comecei cuidando da manutenção e fui crescendo até gerenciar a engenharia completa do pátio industrial, com equipe de 100 profissionais (30 internos e 70 terceiros). Estruturei o PMOC de todos os equipamentos de processo e utilidades.
+
+Elaborei projetos de ampliação das áreas de envase, controle de qualidade e fermentação para produção de vacinas (raiva, tétano, hepatite, difteria). Validei o sistema de geração de água injetável. Liderei a implantação das novas plantas de influenza e hemoderivados, que envolveram transferência de tecnologia internacional. O Butantan foi onde aprendi que em biológico não existe atalho: ou você segue o procedimento, ou não produz.</div>
+   <div class="tip">💡 Adicione métricas: "Gerenciei orçamento anual de R$ X", "Ampliei capacidade produtiva em X%"</div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== DESTAQUE ===== -->
+<div class="section" id="dest">
+ <div class="header">
+  <div class="breadcrumb">Otimização de Perfil</div>
+  <h2>Seção Em Destaque</h2>
+  <p>Atualmente <strong>vazia</strong>. Crie e fixe 3 a 5 conteúdos como vitrine do perfil.</p>
+ </div>
+ <div class="content">
+  <div class="feat"><div class="fi">📄</div><div><div class="ft">Como implementei TPM em uma farmoquímica de alta complexidade</div><div class="fd">Artigo contando o processo de implantação na ITF Chemical</div><div class="ff">Artigo LinkedIn</div></div></div>
+  <div class="feat"><div class="fi">📊</div><div><div class="ft">Do CAPEX ao Start-Up: lições de 23 anos qualificando plantas</div><div class="fd">Estudo de caso com framework prático e resultados</div><div class="ff">PDF ou Artigo</div></div></div>
+  <div class="feat"><div class="fi">🔄</div><div><div class="ft">O Ciclo Completo da Qualificação: QI → QO → QP</div><div class="fd">Visual explicando cada etapa para indústria farmacêutica</div><div class="ff">Infográfico / Imagem</div></div></div>
+  <div class="feat"><div class="fi">🎬</div><div><div class="ft">5 erros fatais no planejamento de paradas de manutenção</div><div class="fd">Conteúdo com alto potencial de engajamento</div><div class="ff">Vídeo curto ou Carrossel</div></div></div>
+  <div class="feat"><div class="fi">📈</div><div><div class="ft">Gestão de CAPEX em Plantas Farmacêuticas: Framework Prático</div><div class="fd">Apresentação com metodologia e boas práticas</div><div class="ff">SlideShare / PDF</div></div></div>
+ </div>
+</div>
+
+<!-- ===== SKILLS ===== -->
+<div class="section" id="skills">
+ <div class="header">
+  <div class="breadcrumb">Otimização de Perfil</div>
+  <h2>50 Competências</h2>
+  <p>Atualmente: apenas <strong>2 competências</strong>. Recrutadores filtram por skills. Adicione todas e peça endosso do Tier 1.</p>
+ </div>
+ <div class="content">
+  <div class="tier"><div class="tier-head t1">Tier 1 — Core Skills</div>
+   <div class="sgrid">
+    <div class="skill"><div class="sn" style="background:var(--blue)">1</div>Manutenção Industrial</div>
+    <div class="skill"><div class="sn" style="background:var(--blue)">2</div>TPM</div>
+    <div class="skill"><div class="sn" style="background:var(--blue)">3</div>CAPEX Management</div>
+    <div class="skill"><div class="sn" style="background:var(--blue)">4</div>Pharma Manufacturing</div>
+    <div class="skill"><div class="sn" style="background:var(--blue)">5</div>Plant Engineering</div>
+    <div class="skill"><div class="sn" style="background:var(--blue)">6</div>HVAC Systems</div>
+    <div class="skill"><div class="sn" style="background:var(--blue)">7</div>Cleanroom / Salas Limpas</div>
+    <div class="skill"><div class="sn" style="background:var(--blue)">8</div>GMP / BPF</div>
+    <div class="skill"><div class="sn" style="background:var(--blue)">9</div>QI / QO / QP</div>
+    <div class="skill"><div class="sn" style="background:var(--blue)">10</div>Manutenção Preventiva</div>
+   </div>
+  </div>
+  <div class="tier"><div class="tier-head t2">Tier 2 — Técnicas</div>
+   <div class="sgrid">
+    <div class="skill"><div class="sn" style="background:#7c3aed">11</div>PCM</div>
+    <div class="skill"><div class="sn" style="background:#7c3aed">12</div>PMOC</div>
+    <div class="skill"><div class="sn" style="background:#7c3aed">13</div>OPEX Management</div>
+    <div class="skill"><div class="sn" style="background:#7c3aed">14</div>NR-10 / NR-13 / NR-35</div>
+    <div class="skill"><div class="sn" style="background:#7c3aed">15</div>ISO 14644 / ISO 9001</div>
+    <div class="skill"><div class="sn" style="background:#7c3aed">16</div>RDC-301 / Anvisa</div>
+    <div class="skill"><div class="sn" style="background:#7c3aed">17</div>BPE</div>
+    <div class="skill"><div class="sn" style="background:#7c3aed">18</div>Utilities Management</div>
+    <div class="skill"><div class="sn" style="background:#7c3aed">19</div>Water Systems (PW, WFI)</div>
+    <div class="skill"><div class="sn" style="background:#7c3aed">20</div>Lean Six Sigma</div>
+   </div>
+  </div>
+  <div class="tier"><div class="tier-head t3">Tier 3 — Gestão</div>
+   <div class="sgrid">
+    <div class="skill"><div class="sn" style="background:var(--green)">21</div>Team Leadership</div>
+    <div class="skill"><div class="sn" style="background:var(--green)">22</div>Project Management</div>
+    <div class="skill"><div class="sn" style="background:var(--green)">23</div>Contract Management</div>
+    <div class="skill"><div class="sn" style="background:var(--green)">24</div>Shutdown Planning</div>
+    <div class="skill"><div class="sn" style="background:var(--green)">25</div>Budget Management</div>
+    <div class="skill"><div class="sn" style="background:var(--green)">26</div>Vendor Management</div>
+    <div class="skill"><div class="sn" style="background:var(--green)">27</div>Cross-functional Collab.</div>
+    <div class="skill"><div class="sn" style="background:var(--green)">28</div>Continuous Improvement</div>
+    <div class="skill"><div class="sn" style="background:var(--green)">29</div>Technical Training</div>
+    <div class="skill"><div class="sn" style="background:var(--green)">30</div>Stakeholder Management</div>
+   </div>
+  </div>
+  <div class="tier"><div class="tier-head t4">Tier 4 — Indústria</div>
+   <div class="sgrid">
+    <div class="skill"><div class="sn" style="background:#ea580c">31</div>Biotechnology</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">32</div>Pharma Compliance</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">33</div>Chemical Industry</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">34</div>API / IFA Manufacturing</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">35</div>Facility Management</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">36</div>Reliability Engineering</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">37</div>Root Cause Analysis</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">38</div>Automation</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">39</div>Electrical Systems</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">40</div>Process Validation</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">41</div>Technical Documentation</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">42</div>Health & Safety</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">43</div>SAP PM</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">44</div>AutoCAD</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">45</div>MS Project</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">46</div>NBR-16401</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">47</div>Substation Management</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">48</div>Boiler Systems</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">49</div>Compressed Air</div>
+    <div class="skill"><div class="sn" style="background:#ea580c">50</div>Pure Steam Generation</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== KEYWORDS ===== -->
+<div class="section" id="keys">
+ <div class="header">
+  <div class="breadcrumb">SEO do Perfil</div>
+  <h2>Keywords para Recrutadores</h2>
+  <p>Termos exatos que headhunters pesquisam. Devem aparecer no headline, sobre, experiência e skills.</p>
+ </div>
+ <div class="content">
+  <table class="tbl">
+   <tr><th>Categoria</th><th>Português</th><th>English</th></tr>
+   <tr><td style="font-weight:700;color:var(--sky)">Cargo</td><td>Coordenador/Gerente de Manutenção, Gerente de Engenharia</td><td>Maintenance Manager, Engineering Manager, Plant Manager</td></tr>
+   <tr><td style="font-weight:700;color:var(--sky)">Indústria</td><td>Farmacêutica, Farmoquímica, Biotecnologia, Química</td><td>Pharma, Biotech, Chemical</td></tr>
+   <tr><td style="font-weight:700;color:var(--sky)">Técnicas</td><td>TPM, PCM, PMOC, CAPEX, OPEX, HVAC, Salas Limpas</td><td>TPM, PCM, CAPEX, OPEX, HVAC, Cleanroom</td></tr>
+   <tr><td style="font-weight:700;color:var(--sky)">Regulatório</td><td>RDC-301, BPF, BPE, Anvisa, ISO 14644</td><td>GMP, GEP, FDA, ISO 14644</td></tr>
+   <tr><td style="font-weight:700;color:var(--sky)">Processos</td><td>Qualificação QI/QO/QP, Comissionamento, Validação</td><td>IQ/OQ/PQ, Commissioning, Validation</td></tr>
+   <tr><td style="font-weight:700;color:var(--sky)">Gestão</td><td>Gestão de Equipes, Contratos, Projetos</td><td>Team Mgmt, Contract Mgmt, Projects</td></tr>
+  </table>
+ </div>
+</div>
+
+<!-- ===== RECOMENDAÇÕES ===== -->
+<div class="section" id="recs">
+ <div class="header">
+  <div class="breadcrumb">Prova Social</div>
+  <h2>Estratégia de Recomendações</h2>
+  <p>Atualmente: <strong>0 recomendações</strong>. Meta: 5+. São a validação mais forte do LinkedIn.</p>
+ </div>
+ <div class="content">
+  <div class="card">
+   <div class="card-head"><div class="ch-icon" style="background:#0a66c220">👤</div><div><h3>Quem Pedir</h3></div></div>
+   <div class="rec"><div class="av" style="background:var(--blue)">S</div><div><div class="rn">Superior na ITF Chemical</div><div class="rd">Deve destacar: liderança, TPM, gestão de CAPEX</div></div></div>
+   <div class="rec"><div class="av" style="background:#7c3aed">B</div><div><div class="rn">Diretor/Gerente no Butantan</div><div class="rd">Deve destacar: confiabilidade, projetos de ampliação, gestão de equipe de 100 pessoas</div></div></div>
+   <div class="rec"><div class="av" style="background:var(--green)">C</div><div><div class="rn">Cliente da RM Engenharia</div><div class="rd">Deve destacar: entrega no prazo, qualidade técnica</div></div></div>
+   <div class="rec"><div class="av" style="background:var(--amber)">T</div><div><div class="rn">Colega engenheiro da Tep</div><div class="rd">Deve destacar: coordenação multidisciplinar</div></div></div>
+   <div class="rec"><div class="av" style="background:#ea580c">F</div><div><div class="rn">Fornecedor/Parceiro técnico</div><div class="rd">Deve destacar: profissionalismo, conhecimento regulatório</div></div></div>
+  </div>
+
+  <div class="card">
+   <div class="card-head"><div class="ch-icon" style="background:#22c55e20">💬</div><div><h3>5 Mensagens Prontas para Enviar</h3><p>Personalizadas por contexto, tom natural brasileiro</p></div></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Mensagem 1 — Superior ITF Chemical</div><div class="dl-desc">Tom casual, foco em TPM e gestão de CAPEX</div></div><button class="dl-btn primary" onclick="dlMsg(0)">⬇</button></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Mensagem 2 — Diretor/Gerente Butantan</div><div class="dl-desc">Tom nostálgico, 12 anos de história</div></div><button class="dl-btn primary" onclick="dlMsg(1)">⬇</button></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Mensagem 3 — Cliente RM Engenharia</div><div class="dl-desc">Tom profissional, projetos Cimed/MSD/Bahiafarma</div></div><button class="dl-btn primary" onclick="dlMsg(2)">⬇</button></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Mensagem 4 — Colega Tep Engenharia</div><div class="dl-desc">Tom parceiro, projeto biotech 120 pessoas</div></div><button class="dl-btn primary" onclick="dlMsg(3)">⬇</button></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Mensagem 5 — Fornecedor/Parceiro</div><div class="dl-desc">Tom respeitoso, rigor regulatório</div></div><button class="dl-btn primary" onclick="dlMsg(4)">⬇</button></div>
+   <div class="dl-row" style="margin-top:12px">
+    <button class="dl-btn secondary" onclick="dlAllMsgs()">⬇ Baixar Todas as 5 Mensagens (.txt)</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-head"><div class="ch-icon" style="background:#f59e0b20">📋</div><div><h3>Template Genérico</h3></div></div>
+   <div class="tmpl copyable">
+    <button class="copy-btn" onclick="cpy(this,'rtpl')">Copiar</button>
+    <div id="rtpl">Olá [Nome], espero que esteja bem!
+
+Estou atualizando meu perfil no LinkedIn e gostaria de pedir um favor: você poderia escrever uma breve recomendação sobre nossa experiência de trabalho juntos na [Empresa]?
+
+Seria muito valioso se você pudesse mencionar [aspecto específico: ex. minha gestão da equipe de manutenção / a entrega do projeto X / minha capacidade de resolver problemas técnicos complexos].
+
+Não precisa ser longo — 3 a 4 frases já fazem toda a diferença. Agradeço muito!</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== BANNER ===== -->
+<div class="section" id="banner">
+ <div class="header">
+  <div class="breadcrumb">Identidade Visual</div>
+  <h2>Banner Profissional</h2>
+  <p>1584 × 396 px. Crie no Canva (template "LinkedIn Banner"), Adobe Express ou Figma.</p>
+ </div>
+ <div class="content">
+  <div class="bnr">
+   <div class="sub">Engenharia de Manutenção</div>
+   <h3>Indústria Farmacêutica & Biotecnologia</h3>
+   <p>+23 anos · CAPEX · TPM · Qualificação de Plantas · RDC-301 · BPF</p>
+  </div>
+  <div class="card">
+   <div class="card-head"><div class="ch-icon" style="background:#22c55e20">✓</div><div><h3>Banner Pronto — SVG Vetorial</h3><p>1584×396px, pronto para upload</p></div></div>
+   <div style="border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);margin:12px 0" id="banner-preview"></div>
+   <div class="dl-row">
+    <button class="dl-btn primary" onclick="dlBanner()">⬇ Baixar Banner (.svg)</button>
+    <button class="dl-btn secondary" onclick="dlBannerPng()">⬇ Baixar Banner (.png)</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-head"><div class="ch-icon" style="background:#f59e0b20">🎨</div><div><h3>Especificações</h3></div></div>
+   <table class="tbl">
+    <tr><td style="font-weight:700;color:var(--sky);width:140px">Dimensões</td><td>1584 × 396 px (padrão LinkedIn)</td></tr>
+    <tr><td style="font-weight:700;color:var(--sky)">Fundo</td><td>Gradiente navy escuro com grid blueprint</td></tr>
+    <tr><td style="font-weight:700;color:var(--sky)">Texto</td><td>"Engenharia de Manutenção" / "Indústria Farmacêutica & Biotech"</td></tr>
+    <tr><td style="font-weight:700;color:var(--sky)">Subtexto</td><td>"+23 anos · CAPEX · TPM · Qualificação de Plantas"</td></tr>
+    <tr><td style="font-weight:700;color:var(--sky)">Cores</td><td>#0a1628 (navy), #0a66c2 (blue), #38bdf8 (sky)</td></tr>
+    <tr><td style="font-weight:700;color:var(--sky)">Formato</td><td>SVG vetorial (pode ser convertido para PNG)</td></tr>
+   </table>
+  </div>
+ </div>
+</div>
+
+<!-- ===== CONTEÚDO ===== -->
+<div class="section" id="cont">
+ <div class="header">
+  <div class="breadcrumb">Estratégia de Visibilidade</div>
+  <h2>Conteúdo Semanal</h2>
+  <p>Atualmente: apenas compartilhamentos. Para se posicionar como referência, crie conteúdo próprio 3x por semana.</p>
+ </div>
+ <div class="content">
+  <table class="tbl">
+   <tr><th>Dia</th><th>Tipo</th><th>Exemplo</th></tr>
+   <tr><td style="font-weight:700">Segunda</td><td>Insight Técnico (texto curto)</td><td>Uma lição de manutenção que aprendi esta semana</td></tr>
+   <tr><td style="font-weight:700">Quarta</td><td>Post Educativo (carrossel)</td><td>Os 5 pilares do TPM na indústria farmacêutica</td></tr>
+   <tr><td style="font-weight:700">Sexta</td><td>Case / Storytelling</td><td>Como resolvemos [problema] sem parar a produção</td></tr>
+  </table>
+
+  <div class="card" style="margin-top:20px">
+   <div class="card-head"><div class="ch-icon" style="background:#a78bfa20">📌</div><div><h3>4 Pilares de Conteúdo</h3></div></div>
+   <div class="pillar"><div class="pn">1</div><div><div class="pt">Manutenção Industrial</div><div class="pd">TPM, PCM, paradas programadas, confiabilidade</div></div></div>
+   <div class="pillar"><div class="pn">2</div><div><div class="pt">Indústria Farmacêutica</div><div class="pd">RDC-301, BPF, salas limpas, qualificação</div></div></div>
+   <div class="pillar"><div class="pn">3</div><div><div class="pt">Gestão e Liderança</div><div class="pd">Gestão de equipes, CAPEX, lições aprendidas</div></div></div>
+   <div class="pillar"><div class="pn">4</div><div><div class="pt">Carreira</div><div class="pd">Reflexões sobre 23 anos na indústria</div></div></div>
+  </div>
+
+  <div class="card">
+   <div class="card-head"><div class="ch-icon" style="background:#38bdf820">#</div><div><h3>Hashtags Estratégicas</h3></div></div>
+   <div class="tags">
+    <div class="tag">#ManutençãoIndustrial</div><div class="tag">#TPM</div><div class="tag">#Engenharia</div>
+    <div class="tag">#IndústriaFarmacêutica</div><div class="tag">#Farmoquímica</div><div class="tag">#CAPEX</div>
+    <div class="tag">#PCM</div><div class="tag">#SalasLimpas</div><div class="tag">#GMP</div><div class="tag">#BPF</div>
+    <div class="tag">#Confiabilidade</div><div class="tag">#GestãoIndustrial</div><div class="tag">#MelhoriaContínua</div><div class="tag">#Qualificação</div>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-head"><div class="ch-icon" style="background:#22c55e20">📝</div><div><h3>5 Posts Prontos para Publicar</h3><p>Escritos com voz autêntica de engenheiro, sem padrão IA</p></div></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Post 1 — TPM na Farmoquímica: Além dos 5S</div><div class="dl-desc">Implementação de TPM na ITF Chemical, desafios reais</div></div><button class="dl-btn primary" onclick="dlPost(0)">⬇</button></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Post 2 — 5 Erros que Vi em 23 Anos de Parada</div><div class="dl-desc">Erros de gestão em shutdown, lições práticas</div></div><button class="dl-btn primary" onclick="dlPost(1)">⬇</button></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Post 3 — O Ciclo QI/QO/QP na Prática</div><div class="dl-desc">Desmistificando qualificação farmacêutica</div></div><button class="dl-btn primary" onclick="dlPost(2)">⬇</button></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Post 4 — CAPEX em Planta Farmacêutica</div><div class="dl-desc">Onde o dinheiro realmente vai num projeto regulado</div></div><button class="dl-btn primary" onclick="dlPost(3)">⬇</button></div>
+   <div class="dl-card"><div class="dl-info"><div class="dl-title">Post 5 — 23 Anos de Chão de Fábrica</div><div class="dl-desc">Reflexão de carreira, do Butantan até hoje</div></div><button class="dl-btn primary" onclick="dlPost(4)">⬇</button></div>
+   <div class="dl-row" style="margin-top:12px">
+    <button class="dl-btn secondary" onclick="dlAllPosts()">⬇ Baixar Todos os 5 Posts (.txt)</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== PLANO 30 DIAS ===== -->
+<div class="section" id="plano">
+ <div class="header">
+  <div class="breadcrumb">Execução</div>
+  <h2>Plano de Visibilidade — 30 Dias</h2>
+  <p>Marque cada tarefa conforme completar. Progresso visível na barra abaixo.</p>
+ </div>
+ <div class="content">
+  <div class="card">
+   <div class="pbar"><div class="pfill" id="pf" style="width:0%"></div></div>
+   <div class="ptext" id="pt">0 de 28 tarefas (0%)</div>
+  </div>
+
+  <div class="week w1"><div class="whead" onclick="tw('wb1')">Semana 1 — Fundação<span class="wcount" id="wc1">0/7</span></div><div class="wbody" id="wb1">
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 1</span><span class="tdesc">Trocar headline para a opção escolhida</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 2</span><span class="tdesc">Substituir seção "Sobre" pelo texto proposto</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 3</span><span class="tdesc">Reescrever experiência ITF Chemical</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 4</span><span class="tdesc">Reescrever RM Engenharia e Bahiafarma</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 5</span><span class="tdesc">Reescrever Tep e Instituto Butantan</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 6</span><span class="tdesc">Adicionar todas as 50 competências</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 7</span><span class="tdesc">Criar banner profissional no Canva</span></div>
+  </div></div>
+
+  <div class="week w2"><div class="whead" onclick="tw('wb2')">Semana 2 — Conteúdo e Conexões<span class="wcount" id="wc2">0/7</span></div><div class="wbody" id="wb2">
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 8</span><span class="tdesc">Publicar primeiro post autoral</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 9</span><span class="tdesc">Enviar 15 convites para recrutadores</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 10</span><span class="tdesc">Comentar em 5 posts de líderes do setor</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 11</span><span class="tdesc">Publicar segundo post (educativo pharma)</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 12</span><span class="tdesc">Enviar 15 convites para decisores</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 13</span><span class="tdesc">Pedir recomendação: superior ITF</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 14</span><span class="tdesc">Pedir recomendação: ex-colega Butantan</span></div>
+  </div></div>
+
+  <div class="week w3"><div class="whead" onclick="tw('wb3')">Semana 3 — Engajamento<span class="wcount" id="wc3">0/7</span></div><div class="wbody" id="wb3">
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 15</span><span class="tdesc">Publicar terceiro post (case CAPEX)</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 16</span><span class="tdesc">Entrar em 3 grupos relevantes</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 17</span><span class="tdesc">Comentar em 5 posts + responder</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 18</span><span class="tdesc">Publicar quarto post (reflexão carreira)</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 19</span><span class="tdesc">Enviar mais 15 convites estratégicos</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 20</span><span class="tdesc">Pedir recomendação: ex-cliente RM</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 21</span><span class="tdesc">Criar conteúdo para Seção Destaque</span></div>
+  </div></div>
+
+  <div class="week w4"><div class="whead" onclick="tw('wb4')">Semana 4 — Consolidação<span class="wcount" id="wc4">0/7</span></div><div class="wbody" id="wb4">
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 22</span><span class="tdesc">Publicar quinto post (melhor formato)</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 23</span><span class="tdesc">Revisar métricas do perfil</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 25</span><span class="tdesc">Publicar sexto post</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 26</span><span class="tdesc">Enviar +15 convites e aceitar pendentes</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 28</span><span class="tdesc">Segundo conteúdo na Seção Destaque</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 29</span><span class="tdesc">Pedir +2 recomendações</span></div>
+   <div class="task"><input type="checkbox" onchange="up()"><span class="tday">Dia 30</span><span class="tdesc">Avaliar resultados e definir rotina contínua</span></div>
+  </div></div>
+
+  <div class="card" style="margin-top:24px">
+   <div class="card-head"><div class="ch-icon" style="background:#22c55e20">📈</div><div><h3>Métricas de Sucesso — Meta 30 Dias</h3></div></div>
+   <div class="metas">
+    <div class="meta"><div class="mv" style="color:var(--sky)">200+</div><div class="ml">Views/semana</div><div class="mt">Antes: ~30</div></div>
+    <div class="meta"><div class="mv" style="color:var(--sky)">500+</div><div class="ml">Aparições buscas</div><div class="mt">Antes: ~80</div></div>
+    <div class="meta"><div class="mv" style="color:var(--green)">1.800+</div><div class="ml">Seguidores</div><div class="mt">Antes: 1.469</div></div>
+    <div class="meta"><div class="mv" style="color:var(--green)">5+</div><div class="ml">Recomendações</div><div class="mt">Antes: 0</div></div>
+    <div class="meta"><div class="mv" style="color:var(--amber)">50</div><div class="ml">Competências</div><div class="mt">Antes: 2</div></div>
+    <div class="meta"><div class="mv" style="color:var(--amber)">3-5</div><div class="ml">Contatos recrutadores</div><div class="mt">Antes: ~0</div></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ===== RESUMO FINAL ===== -->
+<div class="section" id="resumo">
+ <div class="header">
+  <div class="breadcrumb">Entrega</div>
+  <h2>Resumo Final</h2>
+  <p>Tudo que foi produzido para otimização do perfil. Cada item pode ser baixado na seção correspondente.</p>
+ </div>
+ <div class="content">
+  <div class="card">
+   <div class="card-head"><div class="ch-icon" style="background:#22c55e20">✅</div><div><h3>O que foi entregue</h3></div></div>
+   <table class="tbl">
+    <tr><th>Item</th><th>Onde baixar</th><th>Status</th></tr>
+    <tr><td>Texto da seção "Sobre" (3 parágrafos)</td><td style="color:var(--sky);cursor:pointer" onclick="goTo('sobre')">Seção Sobre →</td><td style="color:var(--green);font-weight:700">Pronto</td></tr>
+    <tr><td>4 Experiências reescritas (narrativa CAR)</td><td style="color:var(--sky);cursor:pointer" onclick="goTo('exp')">Seção Experiência →</td><td style="color:var(--green);font-weight:700">Pronto</td></tr>
+    <tr><td>3 Opções de Headline</td><td style="color:var(--sky);cursor:pointer" onclick="goTo('head')">Seção Headline →</td><td style="color:var(--green);font-weight:700">Pronto</td></tr>
+    <tr><td>Banner LinkedIn (SVG/PNG, 1584×396)</td><td style="color:var(--sky);cursor:pointer" onclick="goTo('banner')">Seção Banner →</td><td style="color:var(--green);font-weight:700">Pronto</td></tr>
+    <tr><td>5 Posts autorais (150-250 palavras cada)</td><td style="color:var(--sky);cursor:pointer" onclick="goTo('cont')">Seção Conteúdo →</td><td style="color:var(--green);font-weight:700">Pronto</td></tr>
+    <tr><td>5 Mensagens para pedir recomendação</td><td style="color:var(--sky);cursor:pointer" onclick="goTo('recs')">Seção Recomendações →</td><td style="color:var(--green);font-weight:700">Pronto</td></tr>
+    <tr><td>50 Competências organizadas por tier</td><td style="color:var(--sky);cursor:pointer" onclick="goTo('skills')">Seção 50 Skills →</td><td style="color:var(--green);font-weight:700">Pronto</td></tr>
+    <tr><td>Plano de 30 dias com checklist</td><td style="color:var(--sky);cursor:pointer" onclick="goTo('plano')">Seção Plano 30 Dias →</td><td style="color:var(--green);font-weight:700">Pronto</td></tr>
+   </table>
+  </div>
+
+  <div class="card">
+   <div class="card-head"><div class="ch-icon" style="background:#0a66c220">🚀</div><div><h3>Próximos Passos</h3></div></div>
+   <div class="ba-body" style="font-size:14px;line-height:1.9">
+    <strong style="color:var(--sky)">1.</strong> Comece pela Semana 1 do Plano de 30 Dias.<br>
+    <strong style="color:var(--sky)">2.</strong> Troque o headline e cole o texto do "Sobre".<br>
+    <strong style="color:var(--sky)">3.</strong> Reescreva as experiências usando os textos prontos.<br>
+    <strong style="color:var(--sky)">4.</strong> Adicione as 50 competências e faça upload do banner.<br>
+    <strong style="color:var(--sky)">5.</strong> Publique o primeiro post e envie as mensagens de recomendação.<br>
+    <strong style="color:var(--sky)">6.</strong> Mantenha a rotina: 3 posts/semana + engajamento diário.
+   </div>
+  </div>
+ </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ========== EMBEDDED CONTENT ==========
+const POSTS = [
+`TPM NA FARMOQUÍMICA: ALÉM DOS 5S
+
+Quando você trabalha 12 anos em um instituto de pesquisa como o Butantan, organizar planilha e seguir procedimento é quase automático. Mas quando cheguei na ITF Chemical e começamos a implementar TPM de verdade, descobri que o desafio não é convencer o pessoal a varrer melhor a máquina.
+
+O problema real é este: numa farmoquímica, você não pode parar de produzir para "melhorar" o equipamento. A parada está marcada. Tem cliente esperando. Tem RDC-301 olhando.
+
+Os primeiros meses de TPM foram frustrantes. Implementar Pilar 1 (Manutenção Planejada) significa aumentar a frequência de inspeção. Mas inspecionar mais gera downtime. Downtime custa produção. Produção parada é multa de SLA com cliente.
+
+Levou tempo para estruturar inspeção em "janelas" durante produções noturnas, para otimizar o PCM (Plano de Manutenção) e para criar critério real de quando intervir. Não era por livro. Era por necessidade mesmo.
+
+TPM funciona em farmoquímica. Mas exige adaptação. Você não copia do chão de fábrica automotiva. A rigidez regulatória (NR-13, rastreabilidade) e os ciclos de produção são diferentes.
+
+Alguns conseguem fazer bem. Outros desistem no segundo mês quando veem que "organização" não resolve tudo.
+
+#TPM #ManutençãoIndustrial #Farmoquímica #BPF #ManutençãoPlanejada #ITFChemical`,
+
+`5 ERROS QUE VI EM 23 ANOS DE PARADA DE MANUTENÇÃO
+
+Desde 1998 planejo shutdown. No Butantan foram 12 anos, agora na ITF Chemical continuo vendo os mesmos erros acontecerem. Não são erros de cálculo. São erros de gestão.
+
+ERRO 1: Não deixar margem de tempo entre tarefas.
+A planilha diz que o isolamento leva 4 horas. Mas isolamento real leva 5. Aí você está 48 horas na parada e já está atrasado no resto do cronograma. A margem tem que estar lá.
+
+ERRO 2: Achar que "experiência" dispensa procedimento.
+Tem cara que "já fez isso mil vezes". Aí vem uma falha inesperada no sistema auxiliar, ele não tem documento para consultar, ninguém mais sabe aquele equipamento porque o cara não registrou. Parada vira semana.
+
+ERRO 3: Manutenção preventiva planejada para meio da parada.
+Você está com cronograma apertado e coloca manutenção PCM no meio do processo. Quando a máquina principal não segue o plano, aquela tarefa vira apêndice. Fica para depois. Depois nunca chega.
+
+ERRO 4: Falta de sobressalentes em estoque.
+Manutenção de 15 dias com peça encomendada do exterior. Isso é café solúvel. Você planeja, prevê risco, dimensiona estoque. Se não fizer, vai andar 200km pra buscar rolamento num domingo.
+
+ERRO 5: Não convocar o pessoal técnico certo na reunião de pré-parada.
+O engenheiro sênior não foi. Tá na praia. Aí aparece um problema de NR-13, uma soldagem que não sai do padrão, e ninguém tem autoridade para decidir rápido. Parada trava.
+
+Parecem óbvios. Mas parecem só no papel.
+
+#Shutdown #ManutençãoIndustrial #Planejamento #NR13 #Farmoquímica #GestãoDeParada`,
+
+`O CICLO QI/QO/QP NA PRÁTICA (NÃO É O QUE VOCÊ LÊ NO LIVRO)
+
+O textbook diz assim: QI (Design), QO (Instalação), QP (Operacional). Linear. Simples. Pronto.
+
+A realidade é bem diferente.
+
+QI: Você começa com desenho bonito no CAD. Especificação. Aí vem o cliente pedindo mudança, o construtor avisa que aquele material não chega a tempo, o fabricante diz que não faz daquele jeito. QI vira uma negociação de 6 meses. Documentação muda 4 vezes.
+
+QO: Aí sim, aquele relatório de 200 páginas que ninguém vai ler. Você instala de verdade, coleta dados, calibra instrumento, faz teste estático. Tem divergência com QI? Bom, QI mudou mesmo. Vai continuar.
+
+QP: Aqui é onde o equipamento precisa funcionar dentro de especificação operacional. Rodas 100 bateladas, valida metodologia analítica, prova que o resultado é reproduzível. Leva 3, 4 meses fácil.
+
+Mas — e aqui é prático mesmo — você não faz um ciclo completo e termina. QI/QO/QP é cíclico. Mudança na linha de produção? Volta a QI (ou QI reduzido). Falha operacional no terceiro trimestre? Re-qualification de QP. Troca de fornecedor? QI/QO novamente.
+
+Alguns colegas ainda acham que é linear. Entregam o equipamento, assinam QI/QO/QP e acham que está pronto para vida toda. Aí mudança regulatória acontece, RDC-301 muda critério de validação, e você descobre que seu "pronto" vira obsoleto em 2 anos.
+
+Documento é importante. Mas flexibilidade para iteração é mais importante ainda.
+
+#QualificationCycle #Farmacêutica #BPF #Validação #RDC301 #QI_QO_QP`,
+
+`CAPEX EM PLANTA FARMACÊUTICA: ONDE O DINHEIRO REALMENTE VAI
+
+Você aprova CAPEX de 2 milhões. Primeira linha da planilha: "Equipamento Principal - 800k". Segunda: "Instalação e Engenharia - 300k". Terceira: "Contingência - 200k".
+
+Aí começam os problemas.
+
+Aquele equipamento de 800k? Leva 6 meses para chegar. Você já desembolsou com o construtor. Enquanto isso não chega, o escopo muda. Cliente pede capacidade extra. Agora você precisa de suporte (mais 50k). Aí começa a QI/QO/QP.
+
+QI não foi no orçamento original? Está. Dentro de "Engenharia". Mas QI real não é 30 dias, é 4 meses. Aí você contrata consultor especializado em RDC-301 (mais 80k que ninguém previu).
+
+QO chega. Construtor original não tem técnico disponível. Terceiriza. Terceirizado ganha 40% a mais. Material de teste que você não tinha alocado aparece (tubulações, conectores, sonda de temperatura que passa em validação mas não estava no escopo original).
+
+Já estamos em 1.3 milhões.
+
+QP começa. Validação estatística exige mais bateladas que o previsto (produto ficando mais caro). Metodologia analítica descobre que o método original não vale para aquela faixa de concentração. Back to QI. Aí sim você vê "contingência" virar realidade.
+
+Os 200k de contingência? Viram 400k em 3 meses.
+
+Documento de aprovação de CAPEX pede "detalhamento de custos". Você detalhando contra vento, porque ninguém — ninguém mesmo — consegue prever tudo num projeto regulado.
+
+Isso não é incompetência. É natureza do jogo em farmacêutica.
+
+#CAPEX #ManutençãoIndustrial #PlantaFarmacêutica #GestãoDeProjetosAberta`,
+
+`23 ANOS DE CHÃO DE FÁBRICA
+
+1998. Saí da FAAP com diploma de engenheiro mecânico. Aí começou.
+
+Primeiro lugar foi Instituto Butantan. 12 anos. Aprendi que biológico é produto diferente. Que você não para uma linha de vacina por conveniência, que NR-13 não é sugestão, e que procedimento escrito vale mais que experiência do cara que "já fez isso antes".
+
+Butantan me ensinou o lado sério de industrial. Rastreabilidade, lote a lote. Documentação que é auditada. Padrão que não muda porque "ficou mais fácil assim". Pessoal responsável. Não é fantasia.
+
+Aí veio ITF Chemical. Outros 11+ anos.
+
+Farmoquímica é diferente de biológico. Aqui a coisa é mais rápida, menos ritual, mais pragmática. Mas estrutura continua: RDC-301, BPF, validação de tudo. Só que com ritmo industrial mesmo.
+
+O que mudou em 23 anos?
+
+Tecnologia saiu de planilha em papel para SAP. Comunicação saiu de memorando para WhatsApp (que é problema próprio). Equipamento ficou mais inteligente, automação cresceu, mas você ainda precisa entender física básica de bomba, termo-dinâmica de reação, corrosão de aço inox.
+
+O que NÃO mudou?
+
+Ainda é gente. Ainda é procedimento. Ainda é você conseguir fazer coisa direito quando a pressão aperta e tem prazo curto.
+
+Uns colegas saíram para consultoria, uns para gestão, uns para exterior. Fiquei. Gosto de chão. Gosto de equipamento que você toca, que faz som, que às vezes quebra de jeito que CAD nunca previu.
+
+A gente que fica no industrial é meio raro agora. Mas é onde as coisas realmente funcionam.
+
+#Engenharia #CarreiraIndustrial #Manutenção #Farmoquímica #ButantanALegado #ExperiênciaReal`
+];
+
+const POST_NAMES = [
+ 'post-01-tpm-farmoquimica.txt',
+ 'post-02-erros-parada-manutencao.txt',
+ 'post-03-ciclo-qi-qo-qp.txt',
+ 'post-04-capex-planta-farmaceutica.txt',
+ 'post-05-23-anos-chao-de-fabrica.txt'
+];
+
+const MSGS = [
+`Opa, tudo bem? Precisava de um favor: você poderia fazer uma recomendação minha no LinkedIn? Sabe aquele trabalho do TPM que a gente vem tocando há dois anos? Pois é, ajudaria muito ter seu feedback sobre como a gente conseguiu estruturar isso tudo sem parar a produção. Valeu demais!`,
+`E aí, tudo certo? Faz tempo que a gente não se fala! Queria aproveitar pra pedir uma ajudinha: você toparia escrever uma recomendação minha no LinkedIn? Lembras daqueles 12 anos lá no Butantan, expansão das áreas de produção e aquele projeto da validação dos sistemas de injeção de água? Seria legal ter seu nome ali. Grande abraço!`,
+`Opa, beleza? Tempo que não nos vemos! Aqui na rotina de sempre, agora fechando uns projetos atuais e achei que era hora de botar o LinkedIn em dia. Você poderia fazer uma recomendação minha? Lembras daqueles projetos na Cimed, MSD e Bahiafarma? Os sistemas de HVAC e água purificada, aquela orquestração toda? Agradeço demais!`,
+`E aí, como vai? Tudo certo aí em São José? Queria pedir um favorzinho: você conseguiria fazer uma recomendação minha lá no LinkedIn? Saudades daquele projeto lindo que a gente tocou junto, 120 pessoas, 10 especialidades diferentes, aquela biotech pharma que qualificamos do zero. Você tem a melhor visão do que a gente fez junto. Valeu!`,
+`Opa, beleza? Tudo indo bem aí? Queria aproveitar pra fazer um pedidinho: você toparia deixar uma recomendação minha no LinkedIn? Você viu de perto como a gente trabalha aqui, aquela exigência toda com validação, aquele rigor regulatório que a gente não abre mão. Seria bacana ter seu feedback ali. Um abraço!`
+];
+
+const MSG_NAMES = [
+ 'msg-01-superior-itf.txt',
+ 'msg-02-diretor-butantan.txt',
+ 'msg-03-cliente-rm-engenharia.txt',
+ 'msg-04-colega-tep.txt',
+ 'msg-05-fornecedor.txt'
+];
+
+const BANNER_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1584 396" width="1584" height="396">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1628;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d1f35;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="gridPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#0a66c2" stroke-width="0.5" opacity="0.08"/>
+    </pattern>
+    <pattern id="diagonalPattern" width="80" height="80" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="80" y2="80" stroke="#38bdf8" stroke-width="0.3" opacity="0.05"/>
+      <line x1="80" y1="0" x2="0" y2="80" stroke="#38bdf8" stroke-width="0.3" opacity="0.05"/>
+    </pattern>
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0a66c2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38bdf8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1584" height="396" fill="url(#bgGradient)"/>
+  <rect width="1584" height="396" fill="url(#gridPattern)"/>
+  <rect width="1584" height="396" fill="url(#diagonalPattern)"/>
+  <circle cx="150" cy="80" r="70" fill="#0a66c2" opacity="0.12"/>
+  <circle cx="150" cy="80" r="65" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.25"/>
+  <g opacity="0.15">
+    <rect x="80" y="180" width="180" height="12" fill="#0a66c2" transform="rotate(-25 170 186)"/>
+    <rect x="120" y="220" width="140" height="10" fill="#38bdf8" transform="rotate(15 190 225)"/>
+  </g>
+  <g stroke="#0a66c2" stroke-width="2" opacity="0.2" fill="none">
+    <path d="M 50 250 L 200 250 L 250 200"/>
+    <path d="M 100 300 L 200 300 L 180 350"/>
+  </g>
+  <g stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.3">
+    <rect x="20" y="320" width="100" height="60"/>
+    <line x1="20" y1="340" x2="120" y2="340"/>
+    <line x1="40" y1="320" x2="40" y2="380"/>
+  </g>
+  <g fill="#0a66c2" opacity="0.15">
+    <circle cx="100" cy="340" r="4"/>
+    <circle cx="140" cy="350" r="3"/>
+    <circle cx="180" cy="335" r="4"/>
+    <circle cx="120" cy="370" r="3"/>
+  </g>
+  <text x="380" y="100" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" letter-spacing="3" fill="#38bdf8" opacity="0.9">ENGENHARIA DE MANUTENÇÃO</text>
+  <line x1="380" y1="130" x2="480" y2="130" stroke="#0a66c2" stroke-width="3" opacity="0.8"/>
+  <text x="380" y="195" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#ffffff" letter-spacing="-1">Indústria Farmacêutica &amp;</text>
+  <text x="380" y="265" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#ffffff" letter-spacing="-1">Biotech</text>
+  <text x="380" y="330" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="500" fill="#b0c4de" letter-spacing="0.5">+23 anos · CAPEX · TPM · Qualificação de Plantas</text>
+  <line x1="1500" y1="80" x2="1500" y2="320" stroke="#0a66c2" stroke-width="2" opacity="0.4"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.2">
+    <circle cx="1520" cy="100" r="15"/>
+    <circle cx="1520" cy="180" r="12"/>
+    <circle cx="1520" cy="280" r="18"/>
+  </g>
+  <g fill="none" stroke="#0a66c2" stroke-width="1.5" opacity="0.15">
+    <path d="M 1450 120 L 1520 120"/>
+    <path d="M 1450 200 L 1520 200"/>
+    <path d="M 1450 290 L 1520 290"/>
+  </g>
+</svg>`;
+
+// ========== NAV ==========
+document.querySelectorAll('.nav-item').forEach(n=>{
+ n.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+  n.classList.add('active');
+  document.getElementById(n.dataset.s).classList.add('active');
+  document.querySelector('.main').scrollTo({top:0,behavior:'smooth'});
+  document.querySelector('.sidebar').classList.remove('open');
+ });
+});
+
+function goTo(s){
+ document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+ const nav=document.querySelector('[data-s="'+s+'"]');
+ if(nav)nav.classList.add('active');
+ document.getElementById(s).classList.add('active');
+ document.querySelector('.main').scrollTo({top:0,behavior:'smooth'});
+}
+
+// ========== SELECT OPT ==========
+function selOpt(el){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel')}
+
+// ========== COPY ==========
+function cpy(btn,id){
+ navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{
+  btn.textContent='Copiado!';btn.classList.add('ok');
+  setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('ok')},2000);
+ });
+}
+function cpyNarr(btn,id){
+ navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{
+  btn.textContent='Copiado!';btn.classList.add('ok');
+  setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('ok')},2000);
+ });
+}
+
+// ========== DOWNLOAD HELPERS ==========
+function dlFile(name,content,type='text/plain'){
+ const blob=new Blob([content],{type:type+';charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();
+ document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
+function dlTxt(name,id){
+ dlFile(name,document.getElementById(id).innerText);
+}
+
+function dlPost(i){dlFile(POST_NAMES[i],POSTS[i])}
+function dlMsg(i){dlFile(MSG_NAMES[i],MSGS[i])}
+function dlAllPosts(){
+ const all=POSTS.map((p,i)=>'=== '+POST_NAMES[i].toUpperCase()+' ===\n\n'+p).join('\n\n\n');
+ dlFile('todos-os-5-posts-ronnie-mendes.txt',all);
+}
+function dlAllMsgs(){
+ const all=MSGS.map((m,i)=>'=== '+MSG_NAMES[i].toUpperCase()+' ===\n\n'+m).join('\n\n\n');
+ dlFile('todas-as-5-mensagens-ronnie-mendes.txt',all);
+}
+function dlBanner(){dlFile('banner-linkedin-ronnie-mendes.svg',BANNER_SVG,'image/svg+xml')}
+function dlBannerPng(){
+ const canvas=document.createElement('canvas');
+ canvas.width=1584;canvas.height=396;
+ const ctx=canvas.getContext('2d');
+ const img=new Image();
+ const svgBlob=new Blob([BANNER_SVG],{type:'image/svg+xml;charset=utf-8'});
+ const url=URL.createObjectURL(svgBlob);
+ img.onload=function(){
+  ctx.drawImage(img,0,0,1584,396);
+  canvas.toBlob(function(blob){
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);
+   a.download='banner-linkedin-ronnie-mendes.png';
+   document.body.appendChild(a);a.click();document.body.removeChild(a);
+  },'image/png');
+  URL.revokeObjectURL(url);
+ };
+ img.src=url;
+}
+
+// ========== BANNER PREVIEW ==========
+document.addEventListener('DOMContentLoaded',function(){
+ const bp=document.getElementById('banner-preview');
+ if(bp)bp.innerHTML=BANNER_SVG;
+});
+
+// ========== TOGGLE WEEK ==========
+function tw(id){const e=document.getElementById(id);e.style.display=e.style.display==='none'?'':'none'}
+
+// ========== PROGRESS ==========
+function up(){
+ const a=document.querySelectorAll('#plano .task input');
+ const c=document.querySelectorAll('#plano .task input:checked');
+ const p=Math.round(c.length/a.length*100);
+ document.getElementById('pf').style.width=p+'%';
+ document.getElementById('pt').textContent=c.length+' de '+a.length+' tarefas ('+p+'%)';
+ a.forEach(cb=>cb.closest('.task').classList.toggle('done',cb.checked));
+ [['wb1','wc1'],['wb2','wc2'],['wb3','wc3'],['wb4','wc4']].forEach(([b,c2])=>{
+  const wa=document.querySelectorAll('#'+b+' input');
+  const wd=document.querySelectorAll('#'+b+' input:checked');
+  document.getElementById(c2).textContent=wd.length+'/'+wa.length;
+ });
+}
+</script>
+</body>
+</html>
